@@ -1,0 +1,47 @@
+name: Governance Checks
+
+on:
+  pull_request:
+    branches: [ "main", "master", "develop" ]
+
+jobs:
+  branch-commit-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate branch name
+        run: |
+          BRANCH_NAME="${{ github.head_ref }}"
+          echo "Validating branch name: $BRANCH_NAME"
+          if [[ ! "$BRANCH_NAME" =~ ^(feature|bugfix|hotfix|chore)/[A-Z]+-[0-9]+-[a-z0-9-]+$ ]]; then
+            echo "::error::Branch name '$BRANCH_NAME' does not match the required pattern."
+            echo "Expected format: feature/ABC-123-short-description"
+            exit 1
+          fi
+
+      - name: Validate commit messages
+        run: |
+          echo "Checking commit messages for work item IDs..."
+          INVALID_COMMIT=false
+          git log --format=%H --no-merges origin/${{ github.base_ref }}..HEAD | while read COMMIT; do
+            MESSAGE=$(git log --format=%s -n 1 $COMMIT)
+            if [[ ! "$MESSAGE" =~ ^[A-Z]+-[0-9]+: ]]; then
+              echo "::error::Commit '$COMMIT' has invalid summary line: '$MESSAGE'"
+              INVALID_COMMIT=true
+            fi
+          done
+          if [ "$INVALID_COMMIT" = true ]; then
+            exit 1
+          fi
+
+      - name: Validate PR title
+        if: github.event_name == 'pull_request'
+        run: |
+          TITLE="${{ github.event.pull_request.title }}"
+          echo "Validating PR title: $TITLE"
+          if [[ ! "$TITLE" =~ ^[A-Z]+-[0-9]+: ]]; then
+            echo "::error::Pull request title must start with work item ID followed by a colon."
+            exit 1
+          fi

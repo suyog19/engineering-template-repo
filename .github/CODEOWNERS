@@ -1,0 +1,25 @@
+# CODEOWNERS
+
+# This file defines individuals or teams responsible for different parts of the repository.
+# When a pull request touches the specified paths, the listed owners will be requested as reviewers automatically.
+
+# Example format:
+# <pattern>  <owner1> <owner2>
+
+# Root owners – default owners for the entire repository
+* @engineering-leads @principal-engineers
+
+# Backend service code
+src/backend/ @backend-team
+
+# Frontend service code
+src/frontend/ @frontend-team
+
+# Infrastructure and scripts
+scripts/ @devops-team
+
+# Architecture documentation
+docs/architecture/ @principal-engineers
+
+# Security sensitive modules
+src/auth/ @security-team

@@ -1,0 +1,43 @@
+# .gitignore
+
+# Ignore node_modules and package managers
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Ignore Python virtual environments and caches
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Ignore build outputs
+dist/
+build/
+target/
+
+# Ignore editor and IDE settings
+.idea/
+.vscode/
+.DS_Store
+
+# Ignore logs and temporary files
+*.log
+tmp/
+*.tmp
+
+# Ignore environment and secret files
+.env
+.env.*
+secrets.yml
+
+# Ignore coverage reports
+coverage/
+*.lcov
+
+# Ignore generated documentation
+docs/_build/
+
+# Ignore OS files
+Thumbs.db

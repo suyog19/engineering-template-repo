@@ -1,0 +1,50 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version number (e.g. 1.0.0)'
+        required: true
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Git
+        run: |
+          git config user.name "GitHub Actions"
+          git config user.email "actions@github.com"
+
+      - name: Update changelog and version
+        run: |
+          VERSION=${{ github.event.inputs.version }}
+          echo "Releasing version $VERSION"
+          # Update version files here (e.g. package.json, setup.py, etc.)
+          # e.g. npm version $VERSION --no-git-tag-version
+          # Commit the version bump
+          git add .
+          git commit -m "chore: bump version to $VERSION"
+
+      - name: Create Git tag
+        run: |
+          VERSION=${{ github.event.inputs.version }}
+          git tag -a "v$VERSION" -m "Release version $VERSION"
+          git push origin "v$VERSION"
+
+      - name: Draft GitHub release
+        uses: softprops/action-gh-release@v1
+        with:
+          tag_name: "v${{ github.event.inputs.version }}"
+          name: "v${{ github.event.inputs.version }}"
+          body: |
+            Release version ${{ github.event.inputs.version }}.
+            See CHANGELOG.md for details.
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Placeholder for publishing artifacts
+        run: echo "Add steps to build and publish release artifacts here."
