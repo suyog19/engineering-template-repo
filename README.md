@@ -20,7 +20,8 @@ Use this repository as the basis for any new service or library by creating a fr
 2. Read through the provided documentation: [CONTRIBUTING.md](CONTRIBUTING.md), [ENGINEERING_CONSTITUTION.md](ENGINEERING_CONSTITUTION.md), and [AGENTS.md](AGENTS.md).
 3. Customize files in the `docs/` folder to reflect your project's architecture, standards and policies.
 4. Update CI workflows in `.github/workflows/` to run your language‑specific build, lint and test commands.
-5. Configure [`CODEOWNERS`](.github/CODEOWNERS) to assign reviewers for different parts of your codebase.
+5. Configure [`CODEOWNERS`](.github/CODEOWNERS) to assign reviewers for different parts of the codebase.
+6. Review and replace the template's licensing and ownership details as appropriate for the new project.
 
 ## Key Documents
 
@@ -37,4 +38,4 @@ Use this repository as the basis for any new service or library by creating a fr
 
 ## License
 
-This repository is provided as an example only. Adapt and extend it to suit your needs. No license is provided; please choose an appropriate license for your project before releasing.
+This repository is licensed under the [Apache License 2.0](LICENSE). You may use and adapt the template under those terms. Projects created from this template should review and choose the license that is appropriate for their own code and distribution model.
